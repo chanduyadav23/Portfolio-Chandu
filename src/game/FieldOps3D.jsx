@@ -78,10 +78,15 @@ export default function FieldOps3D({ onExit }) {
   const [seconds, setSeconds] = useState(0);
   const [quality, setQuality] = useState("high");
   const [hint, setHint] = useState(false);
-  const [secrets, setSecrets] = useState(0);
+  const [secrets, setSecrets] = useState([]);
+  const [feedback, setFeedback] = useState("");
   const [best, setBest] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const keys = useRef(new Set());
+  const playerXRef = useRef(playerX);
+  const solvedRef = useRef(solved);
+  playerXRef.current = playerX;
+  solvedRef.current = solved;
   const startedAt = useRef(0);
   const activeMission = MISSIONS[active];
   const zone = playerX < 10.8 ? 0 : playerX < 21.6 ? 1 : 2;
@@ -99,7 +104,7 @@ export default function FieldOps3D({ onExit }) {
     const id = window.setInterval(() => {
       const elapsed = Math.floor((Date.now() - startedAt.current) / 1000);
       setSeconds(elapsed);
-      if (elapsed >= 360) setPhase("complete");
+      if (elapsed >= 360) setPhase("timeup");
     }, 400);
     return () => window.clearInterval(id);
   }, [phase]);
@@ -124,10 +129,10 @@ export default function FieldOps3D({ onExit }) {
   }, [phase]);
 
   function nearestMission() {
-    const index = MISSIONS.findIndex((_, i) => !solved.includes(i) && Math.abs(playerX - (i * 5.4 + 1.4)) < 3.2);
+    const index = MISSIONS.findIndex((_, i) => !solvedRef.current.includes(i) && Math.abs(playerXRef.current - (i * 5.4 + 1.4)) < 3.2);
     return index;
   }
-  const begin = () => { setSolved([]); setActive(-1); setPlayerX(0); setScore(0); setSeconds(0); setSecrets(0); startedAt.current = Date.now(); setPhase("playing"); };
+  const begin = () => { setSolved([]); setActive(-1); setPlayerX(0); setScore(0); setSeconds(0); setSecrets([]); setFeedback(""); startedAt.current = Date.now(); setPhase("playing"); };
   const solve = (choice) => {
     if (!activeMission) return;
     if (choice === activeMission.answer) {
@@ -138,11 +143,11 @@ export default function FieldOps3D({ onExit }) {
       setScore((current) => Math.max(0, current - 15));
     }
   };
-  const reset = () => { setSolved([]); setActive(-1); setPlayerX(0); setScore(0); setSeconds(0); setSecrets(0); setPhase("intro"); };
-  const findSecret = () => { if (secrets < 2) { setSecrets((n) => n + 1); setScore((n) => n + 50); } };
+  const reset = () => { setSolved([]); setActive(-1); setPlayerX(0); setScore(0); setSeconds(0); setSecrets([]); setFeedback(""); setPhase("intro"); };
+  const findSecret = () => { const chip = playerX >= 8 && playerX <= 10 ? 0 : playerX >= 19 && playerX <= 21 ? 1 : -1; if (chip < 0) { setFeedback("Move near a side alley to scan for a hidden data chip."); return; } if (secrets.includes(chip)) { setFeedback("This data chip has already been collected."); return; } setSecrets((items) => [...items, chip]); setScore((n) => n + 50); setFeedback("HIDDEN DATA CHIP FOUND · +50"); };
   useEffect(() => {
     if (!completed || phase !== "playing") return;
-    const finalScore = score + secrets * 50;
+    const finalScore = score;
     setBest((old) => {
       const next = Math.max(old, finalScore);
       try { localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, best: next })); } catch {}
@@ -164,16 +169,17 @@ export default function FieldOps3D({ onExit }) {
       <WebGLBoundary onExit={onExit}><Canvas dpr={quality === "low" ? 1 : [1, 1.35]} camera={{ position: [0, 7.2, 10.5], fov: 48 }} gl={{ antialias: quality !== "low", powerPreference: "low-power", failIfMajorPerformanceCaveat: true }}>
         <City playerX={playerX} solved={solved} quality={quality} reducedMotion={reducedMotion}/><FollowCamera playerX={playerX} paused={phase !== "playing"} reducedMotion={reducedMotion}/>
       </Canvas></WebGLBoundary>
-      <div className="fo-hud"><span>GLITCHES <b>{solved.length}/5</b></span><span>SCORE <b>{score}</b></span><span>TIME <b>{mm}:{ss}</b></span><span>SECRETS <b>{secrets}/2</b></span></div>
+      <div className="fo-hud"><span>GLITCHES <b>{solved.length}/5</b></span><span>SCORE <b>{score}</b></span><span>TIME <b>{mm}:{ss}</b></span><span>SECRETS <b>{secrets.length}/2</b></span></div>
       <div className="fo-directions"><span>WASD / ← → MOVE</span><span>E / ENTER INSPECT</span></div>
       {phase === "playing" && <div className="fo-controls"><button type="button" onClick={() => setPlayerX((x) => clamp(x - 1.5, 0, 28))} aria-label="Move left"><ArrowLeft/></button><button type="button" onClick={() => setPlayerX((x) => clamp(x + 1.5, 0, 28))} aria-label="Move right"><ArrowRight/></button><button type="button" onClick={startMission}>INSPECT NEARBY</button></div>}
       {phase !== "playing" && <div className="fo-overlay"><div className="fo-panel">
-        <small>{phase === "intro" ? "30-SECOND BRIEFING" : phase === "paused" ? "MISSION PAUSED" : "CITY SYSTEMS RESTORED"}</small>
-        <h2>{phase === "intro" ? <>Field Ops<span> 3D</span></> : phase === "paused" ? "Hold position." : <>All clear<span>.</span></>}</h2>
-        {phase === "intro" ? <><p>Guide your drone through a miniature digital city. Find five visual glitches, read each clue and choose the fix that makes sense.</p><ul><li>UI District · API Garden · Data Core</li><li>Move with A / D or arrow keys; E to inspect</li><li>Three to six minute challenge · two hidden data chips</li></ul><button className="fo-primary" type="button" onClick={begin}>START FIELD OPS <ArrowRight size={16}/></button></> : phase === "paused" ? <><p>Take a break. Your mission timer is paused.</p><label className="fo-quality">Scene quality <select value={quality} onChange={(e) => setQuality(e.target.value)}><option value="low">Low</option><option value="high">High</option></select></label><div className="fo-actions"><button className="fo-primary" type="button" onClick={() => setPhase("playing")}><Play size={15}/> RESUME</button><button type="button" onClick={reset}><RotateCcw size={15}/> RESTART</button></div></> : <><p>You cleared all five glitches. The city is back online.</p><div className="fo-results"><span>SCORE <b>{score + secrets * 50}</b></span><span>TIME <b>{mm}:{ss}</b></span><span>SECRETS <b>{secrets}/2</b></span><span>BEST <b>{best}</b></span></div><div className="fo-actions"><button className="fo-primary" type="button" onClick={begin}><RotateCcw size={15}/> PLAY AGAIN</button><button type="button" onClick={onExit}>BACK TO CLASSIC</button></div></>}
+        <small>{phase === "intro" ? "MISSION BRIEFING" : phase === "paused" ? "MISSION PAUSED" : phase === "timeup" ? "TIME LIMIT REACHED" : "CITY SYSTEMS RESTORED"}</small>
+        <h2>{phase === "intro" ? <>Field Ops<span> 3D</span></> : phase === "paused" ? "Hold position." : phase === "timeup" ? "One more pass." : <>All clear<span>.</span></>}</h2>
+        {phase === "intro" ? <><p>Guide your drone through a miniature digital city. Find five visual glitches, read each clue and choose the fix that makes sense.</p><ul><li>UI District · API Garden · Data Core</li><li>Move with A / D or arrow keys; E to inspect</li><li>Three to six minute challenge · two hidden data chips</li></ul><button className="fo-primary" type="button" onClick={begin}>START FIELD OPS <ArrowRight size={16}/></button></> : phase === "paused" ? <><p>Take a break. Your mission timer is paused.</p><label className="fo-quality">Scene quality <select value={quality} onChange={(e) => setQuality(e.target.value)}><option value="low">Low</option><option value="high">High</option></select></label><div className="fo-actions"><button className="fo-primary" type="button" onClick={() => setPhase("playing")}><Play size={15}/> RESUME</button><button type="button" onClick={reset}><RotateCcw size={15}/> RESTART</button></div></> : <><p>{phase === "timeup" ? "The clock ran out before every glitch was fixed. Give the mission another try." : "You cleared all five glitches. The city is back online."}</p><div className="fo-results"><span>SCORE <b>{score + secrets.length * 50}</b></span><span>TIME <b>{mm}:{ss}</b></span><span>SECRETS <b>{secrets}/2</b></span><span>BEST <b>{best}</b></span></div><div className="fo-actions"><button className="fo-primary" type="button" onClick={begin}><RotateCcw size={15}/> PLAY AGAIN</button><button type="button" onClick={onExit}>BACK TO CLASSIC</button></div></>}
       </div></div>}
+      {phase === "playing" && feedback && <div className="fo-feedback" role="status">{feedback}</div>}
       {phase === "playing" && activeMission && <div className="fo-challenge" role="dialog" aria-modal="true" aria-labelledby="fo-challenge-title"><small>{activeMission.zone} / GLITCH {active + 1}</small><h3 id="fo-challenge-title">{activeMission.title}</h3><p>{activeMission.clue}</p><div>{activeMission.choices.map((choice, index) => <button type="button" key={choice} onClick={() => solve(index)}>{String.fromCharCode(65 + index)}. {choice}</button>)}</div><button className="fo-close" type="button" onClick={() => setActive(-1)}>CLOSE CLUE</button></div>}
-      {phase === "playing" && <div className="fo-secret-actions"><button type="button" onClick={findSecret} disabled={secrets >= 2}><Zap size={13}/> {secrets >= 2 ? "DATA CHIPS FOUND" : "SCAN HIDDEN DATA CHIP"}</button><button type="button" onClick={() => setHint((v) => !v)}><Lightbulb size={13}/> HINT</button></div>}
+      {phase === "playing" && <div className="fo-secret-actions"><button type="button" onClick={findSecret} disabled={secrets.length >= 2}><Zap size={13}/> {secrets.length >= 2 ? "DATA CHIPS FOUND" : "SCAN HIDDEN DATA CHIP"}</button><button type="button" onClick={() => setHint((v) => !v)}><Lightbulb size={13}/> HINT</button></div>}
     </div>
     {hint && phase === "playing" && <p className="fo-hint" role="status">Move along the glowing path. Inspect the red glitch marker near your drone; solved markers turn lime. Hidden data chips are optional bonus finds.</p>}
     <div className="fo-footer"><span>NO POINTER LOCK · KEYBOARD + TOUCH</span><button type="button" onClick={onExit}>SKIP GAME / VIEW WORK</button></div>
