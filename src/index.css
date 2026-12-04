@@ -248,3 +248,7 @@
 .project-card:hover::after,.project-card:focus-within::after{opacity:.85;transform:translateY(0)}
 @media(max-width:680px){.project-card::after{display:none}}
 @media(prefers-reduced-motion:reduce){.project-card::after{transition:none}}
+
+.read-case-study{display:inline-flex;align-items:center;gap:.35rem;margin-top:.85rem;color:var(--project-accent);font:.58rem var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.project-card-copy:hover .read-case-study,.project-card-copy:focus-visible .read-case-study{gap:.6rem}
+.project-card-copy:focus-visible{outline:2px solid var(--project-accent);outline-offset:5px}
