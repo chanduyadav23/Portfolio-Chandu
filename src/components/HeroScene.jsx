@@ -1,37 +1,7 @@
-import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
-
-function ParticleCloud() {
-  const points = useRef();
-  const positions = useMemo(() => {
-    const count = 1200;
-    const values = new Float32Array(count * 3);
-    let seed = 42;
-    const random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    for (let i = 0; i < count; i += 1) {
-      const radius = 2.2 + random() * 4.8;
-      const angle = random() * Math.PI * 2;
-      values[i * 3] = Math.cos(angle) * radius;
-      values[i * 3 + 1] = (random() - 0.5) * 5.2;
-      values[i * 3 + 2] = Math.sin(angle) * radius - 1.8;
-    }
-    return values;
-  }, []);
-  useFrame(({ clock, pointer }) => {
-    if (!points.current) return;
-    points.current.rotation.y = clock.elapsedTime * 0.018 + pointer.x * 0.035;
-    points.current.rotation.x = Math.sin(clock.elapsedTime * 0.08) * 0.035 - pointer.y * 0.025;
-  });
-  return <Points ref={points} positions={positions} stride={3} frustumCulled>
-    <PointMaterial transparent color="#C9FF3B" size={0.022} sizeAttenuation depthWrite={false} opacity={0.62} />
-  </Points>;
-}
-
-export default function HeroScene() {
-  return <div className="hero-scene" aria-hidden="true">
-    <Canvas camera={{ position: [0, 0, 7], fov: 55 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
-      <ParticleCloud />
-    </Canvas>
-  </div>;
-}
+import { Component,useEffect,useMemo,useRef,useState } from "react";
+import { Canvas,useFrame } from "@react-three/fiber";
+import { Points,PointMaterial } from "@react-three/drei";
+class SceneBoundary extends Component{constructor(props){super(props);this.state={failed:false};}static getDerivedStateFromError(){return{failed:true};}render(){return this.state.failed?null:this.props.children;}}
+function CoreObject(){const group=useRef(null);useFrame(({clock,pointer})=>{if(!group.current)return;group.current.rotation.y=clock.elapsedTime*.11+pointer.x*.13;group.current.rotation.x=Math.sin(clock.elapsedTime*.18)*.08-pointer.y*.08;});return <group ref={group}><mesh><icosahedronGeometry args={[1.22,1]}/><meshBasicMaterial color="#C9FF3B" wireframe transparent opacity={.36}/></mesh><mesh rotation={[.8,.2,.35]}><torusGeometry args={[1.72,.009,5,100]}/><meshBasicMaterial color="#F4F1EA" transparent opacity={.48}/></mesh><mesh rotation={[1.2,.9,.1]}><torusGeometry args={[2.05,.006,4,100]}/><meshBasicMaterial color="#C9FF3B" transparent opacity={.28}/></mesh></group>;}
+function ParticleCloud(){const points=useRef(null);const positions=useMemo(()=>{const count=680,values=new Float32Array(count*3);let seed=71;const random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};for(let i=0;i<count;i++){const radius=2.2+random()*3.2,angle=random()*Math.PI*2;values[i*3]=Math.cos(angle)*radius;values[i*3+1]=(random()-.5)*4.6;values[i*3+2]=Math.sin(angle)*radius-1.2;}return values;},[]);useFrame(({clock,pointer})=>{if(!points.current)return;points.current.rotation.y=clock.elapsedTime*.014+pointer.x*.035;points.current.rotation.x=-pointer.y*.025;});return <Points ref={points} positions={positions} stride={3} frustumCulled><PointMaterial transparent color="#C9FF3B" size={.018} sizeAttenuation depthWrite={false} opacity={.55}/></Points>;}
+export default function HeroScene(){const host=useRef(null);const[active,setActive]=useState(false);useEffect(()=>{const node=host.current;if(!node)return undefined;const observer="IntersectionObserver"in window?new IntersectionObserver(([entry])=>setActive(entry.isIntersecting&&document.visibilityState==="visible"),{threshold:.05}):null;const visibility=()=>setActive(document.visibilityState==="visible"&&(!observer||node.getBoundingClientRect().bottom>0));observer?.observe(node);document.addEventListener("visibilitychange",visibility);if(!observer)visibility();return()=>{observer?.disconnect();document.removeEventListener("visibilitychange",visibility);};},[]);return <div className="hero-scene" ref={host} aria-hidden="true"><SceneBoundary><Canvas camera={{position:[0,0,7],fov:52}} dpr={[1,1.25]} frameloop={active?"always":"never"} fallback={<div className="webgl-fallback"/>} gl={{alpha:true,antialias:false,powerPreference:"low-power",failIfMajorPerformanceCaveat:true}}><CoreObject/><ParticleCloud/></Canvas></SceneBoundary></div>;}

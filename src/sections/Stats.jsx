@@ -20,7 +20,7 @@ export default function Stats() {
     return () => context.revert();
   }, []);
   return <section className="section-shell stats-section">
-    <div className="section-label"><span>05</span><span>RIGHT NOW</span></div>
+    <div className="section-label"><span>07</span><span>RIGHT NOW</span></div>
     <div className="stats-layout">
       <Reveal className="stat-block"><span className="stat-number" ref={count}>{profile.projectCount}</span><span className="stat-caption">Featured projects</span></Reveal>
       <Reveal className="current-work" delay={0.1}>

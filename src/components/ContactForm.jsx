@@ -27,7 +27,7 @@ export default function ContactForm() {
   };
 
   return <section className="section-shell contact-section" id="contact">
-    <div className="section-label"><span>05</span><span>CONTACT</span></div>
+    <div className="section-label"><span>08</span><span>CONTACT</span></div>
     <div className="contact-layout">
       <Reveal className="contact-intro">
         <p className="eyebrow">HAVE A PROJECT IN MIND?</p>

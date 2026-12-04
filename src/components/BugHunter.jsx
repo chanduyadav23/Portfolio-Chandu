@@ -40,7 +40,7 @@ export default function BugHunter() {
     setScore((value) => value + 1);
   };
   return <section className="section-shell playground-section" id="playground">
-    <div className="section-label"><span>03</span><span>PLAYGROUND</span></div>
+    <div className="section-label"><span>05</span><span>PLAYGROUND</span></div>
     <div className="playground-head">
       <div><p className="eyebrow">A tiny interactive break</p><h2>Catch the<br /><span>bugs.</span></h2></div>
       <div className="playground-intro"><p>Tap the floating code bugs before the timer runs out. A small nod to the debugging side of building for the web.</p><button className="recruiter-toggle" type="button" aria-pressed={recruiterMode} onClick={() => { setRecruiterMode((value) => !value); setPlaying(false); setTargets([]); }}>{recruiterMode ? "Play mode" : "Recruiter mode"} <SkipForward size={15} /></button></div>
