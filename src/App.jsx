@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
+import ContactForm from "./components/ContactForm";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Projects from "./sections/Projects";
@@ -34,8 +35,8 @@ export default function App() {
   return <>
     <CustomCursor />
     <Navbar />
-    <main><Hero /><About /><Projects /><Skills /><Stats /></main>
-    <footer className="site-footer" id="contact">
+    <main><Hero /><About /><Projects /><Skills /><Stats /><ContactForm /></main>
+    <footer className="site-footer">
       <div className="footer-top">
         <div><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let’s make<br /><span>it happen.</span></h2></div>
         <a className="footer-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={20} /></a>
