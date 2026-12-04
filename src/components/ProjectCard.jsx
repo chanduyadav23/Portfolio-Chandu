@@ -25,7 +25,7 @@ export default function ProjectCard({ project }) {
       <div className="project-card-main">
         <div className="project-card-top"><span className="project-number">{project.number}</span><button className="project-open" type="button" data-cursor="Read" onClick={() => setOpen(true)} aria-label={`Read about ${project.name}`}><ArrowUpRight size={21} /></button></div>
         <button className="project-card-copy" type="button" onClick={() => setOpen(true)} data-cursor="Read">
-          <span className="eyebrow">{project.type}</span><span className="project-title">{project.name}</span><span className="project-description">{project.description}</span>
+          <span className="eyebrow">{project.type}</span><span className="project-title">{project.name}</span><span className="project-description">{project.description}</span><span className="read-case-study">Read case study <ArrowUpRight size={13}/></span>
           {project.contribution && <span className="project-contribution"><span>CONTRIBUTION</span>{project.contribution}</span>}
         </button>
         <div className="project-card-bottom">
