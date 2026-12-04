@@ -11,6 +11,7 @@ import About from "./sections/About";
 import Projects from "./sections/Projects";
 import Skills from "./sections/Skills";
 import Stats from "./sections/Stats";
+import BugHunter from "./components/BugHunter";
 import { profile } from "./data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -35,7 +36,7 @@ export default function App() {
   return <>
     <CustomCursor />
     <Navbar />
-    <main><Hero /><About /><Projects /><Skills /><Stats /><ContactForm /></main>
+    <main><Hero /><About /><Projects /><BugHunter /><Skills /><Stats /><ContactForm /></main>
     <footer className="site-footer">
       <div className="footer-top">
         <div><p className="eyebrow">HAVE A PROJECT IN MIND?</p><h2>Let’s make<br /><span>it happen.</span></h2></div>
