@@ -17,6 +17,7 @@ export default function Navbar() {
       <nav className="nav-wrap" aria-label="Main navigation">
         <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Chandu Yadav home">CY<span>.</span></a>
         <div className="desktop-nav">{links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}</div>
+        <a className="nav-resume" href="/Chandu%20Yadav.pdf" download>Resume</a>
         <a className="nav-contact" href={`mailto:${profile.email}`}>Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></a>
         <button className="menu-toggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -24,6 +25,7 @@ export default function Navbar() {
       </nav>
       <div id="mobile-navigation" className={`mobile-nav ${open ? "is-open" : ""}`} hidden={!open}>
         {links.map((link) => <a key={link.href} href={link.href} onClick={closeMenu}>{link.label}</a>)}
+        <a href="/Chandu%20Yadav.pdf" download onClick={closeMenu}>Download resume</a>
         <a href={`mailto:${profile.email}`} onClick={closeMenu}>Email Chandu</a>
       </div>
     </header>
