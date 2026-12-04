@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "../data/portfolio";
+import SoundToggle from "./SoundToggle";
 
 const links = [
   { label: "About", href: "#about" },
@@ -18,6 +19,7 @@ export default function Navbar() {
       <nav className="nav-wrap" aria-label="Main navigation">
         <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Chandu Yadav home">CY<span>.</span></a>
         <div className="desktop-nav">{links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}</div>
+        <SoundToggle />
         <a className="nav-resume" href="/Chandu%20Yadav.pdf" download>Resume</a>
         <a className="nav-contact" href={`mailto:${profile.email}`}>Let’s talk <ArrowUpRight size={15} aria-hidden="true" /></a>
         <button className="menu-toggle" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)}>
