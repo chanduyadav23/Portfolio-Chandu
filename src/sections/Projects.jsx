@@ -7,8 +7,8 @@ export default function Projects() {
   return <section className="section-shell work-section" id="work">
     <div className="section-label"><span>02</span><span>SELECTED WORK</span></div>
     <div className="section-heading-row">
-      <Reveal><h2>Things I’ve<br /><span>worked on.</span></h2></Reveal>
-      <p className="section-intro">A selection of web applications, product experiments and full-stack builds.</p>
+      <Reveal><h2>Selected<br /><span>projects.</span></h2></Reveal>
+      <p className="section-intro">A mix of full-stack applications, product development and personal web work. Select a project for its details.</p>
     </div>
     <div className="projects-grid">
       {projects.map((project, index) => <Reveal key={project.number} className="project-reveal" delay={index % 2 ? 0.1 : 0}><ProjectCard project={project} /></Reveal>)}
