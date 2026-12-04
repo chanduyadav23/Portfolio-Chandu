@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import CustomCursor from "./components/CustomCursor";
+import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
 import ContactForm from "./components/ContactForm";
 import Hero from "./sections/Hero";
@@ -34,6 +35,7 @@ export default function App() {
   }, []);
 
   return <>
+    <Preloader />
     <CustomCursor />
     <Navbar />
     <main><Hero /><About /><Projects /><BugHunter /><Skills /><Stats /><ContactForm /></main>
