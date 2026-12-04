@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw, SkipForward } from "lucide-react";
 
 const BUGS = ["</>", "{ }", "404", "!!", "null", "NaN", "bug"];
-const ROUND_MS = 25000;
+const ROUND_MS = 25000;\nconst SignalLostMode = lazy(() => import("../game/SignalLostMode.jsx"));
 
 export default function BugHunter() {
-  const [playing, setPlaying] = useState(false);
+  const [gameMode, setGameMode] = useState("original");\n  const [playing, setPlaying] = useState(false);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(25);
   const [recruiterMode, setRecruiterMode] = useState(false);
@@ -45,7 +45,7 @@ export default function BugHunter() {
       <div><p className="eyebrow">A tiny interactive break</p><h2>Catch the<br /><span>bugs.</span></h2></div>
       <div className="playground-intro"><p>Tap the floating code bugs before the timer runs out. A small nod to the debugging side of building for the web.</p><button className="recruiter-toggle" type="button" aria-pressed={recruiterMode} onClick={() => { setRecruiterMode((value) => !value); setPlaying(false); setTargets([]); }}>{recruiterMode ? "Play mode" : "Recruiter mode"} <SkipForward size={15} /></button></div>
     </div>
-    {recruiterMode ? <div className="recruiter-panel"><span className="status-dot" /><div><strong>Recruiter mode is on.</strong><p>Skip the game and head straight to selected work.</p></div><a className="button-primary" href="#work">View projects <ArrowRight size={16} /></a></div> :
+    <div className="game-mode-switch" role="group" aria-label="Choose a game mode">\n      <button type="button" aria-pressed={gameMode === "original"} onClick={() => setGameMode("original")}>Original Game <span>BUG HUNTER</span></button>\n      <button type="button" aria-pressed={gameMode === "signal"} onClick={() => { setGameMode("signal"); setPlaying(false); setTargets([]); }}>Signal//Lost <span>3D EXPLORATION</span></button>\n    </div>\n    {gameMode === "signal" ? <Suspense fallback={<div className="sl-loading" role="status">Preparing the greenhouse…</div>}><SignalLostMode onExit={() => setGameMode("original")} /></Suspense> : recruiterMode ? <div className="recruiter-panel"><span className="status-dot" /><div><strong>Recruiter mode is on.</strong><p>Skip the game and head straight to selected work.</p></div><a className="button-primary" href="#work">View projects <ArrowRight size={16} /></a></div> :
       <div className="bug-game" aria-label="Bug Hunter mini game">
         <div className="bug-game-top"><span>BUG HUNTER / 001</span><div><span>SCORE <b>{score}</b></span><span>TIME <b>{String(timeLeft).padStart(2, "0")}s</b></span></div></div>
         <div className="bug-game-stage">
