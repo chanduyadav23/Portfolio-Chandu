@@ -243,3 +243,8 @@
  .fo-footer{font-size:.45rem;padding:.65rem .55rem}
 }
 @media(prefers-reduced-motion:reduce){.field-ops *,.fo-challenge-strip *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fo-overlay{backdrop-filter:none}}
+
+.project-card::after{content:"";position:absolute;z-index:0;top:5.1rem;right:2rem;width:clamp(82px,12vw,132px);height:76px;border:1px solid color-mix(in srgb,var(--project-accent) 48%,transparent);border-radius:5px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),repeating-linear-gradient(0deg,transparent 0 11px,rgba(255,255,255,.08) 11px 12px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.04) 22px 23px);opacity:0;transform:translateY(7px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.project-card:hover::after,.project-card:focus-within::after{opacity:.85;transform:translateY(0)}
+@media(max-width:680px){.project-card::after{display:none}}
+@media(prefers-reduced-motion:reduce){.project-card::after{transition:none}}
