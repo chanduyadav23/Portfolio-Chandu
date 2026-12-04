@@ -4,7 +4,7 @@ import { ArrowUpRight, Github, X } from "lucide-react";
 export default function ProjectCard({ project }) {
   const [open, setOpen] = useState(false);
   return <>
-    <article className="project-card" style={{ "--project-accent": project.accent }}>
+    <article className="project-card" style={{ "--project-accent": project.accent }} onMouseMove={(event) => { const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--spot-x", `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty("--spot-y", `${event.clientY - rect.top}px`); }}>
       <div className="project-card-main">
         <div className="project-card-top"><span className="project-number">{project.number}</span><button className="project-open" type="button" data-cursor="Read" onClick={() => setOpen(true)} aria-label={`Read about ${project.name}`}><ArrowUpRight size={21} /></button></div>
         <button className="project-card-copy" type="button" onClick={() => setOpen(true)} data-cursor="Read">
