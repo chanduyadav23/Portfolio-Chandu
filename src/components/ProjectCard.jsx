@@ -25,8 +25,8 @@ export default function ProjectCard({ project }) {
       <div className="project-card-main">
         <div className="project-card-top"><span className="project-number">{project.number}</span><button className="project-open" type="button" data-cursor="Read" onClick={() => setOpen(true)} aria-label={`Read about ${project.name}`}><ArrowUpRight size={21} /></button></div>
         <button className="project-card-copy" type="button" onClick={() => setOpen(true)} data-cursor="Read">
-          <p className="eyebrow">{project.type}</p><h3>{project.name}</h3><p className="project-description">{project.description}</p>
-          {project.contribution && <p className="project-contribution"><span>CONTRIBUTION</span>{project.contribution}</p>}
+          <span className="eyebrow">{project.type}</span><span className="project-title">{project.name}</span><span className="project-description">{project.description}</span>
+          {project.contribution && <span className="project-contribution"><span>CONTRIBUTION</span>{project.contribution}</span>}
         </button>
         <div className="project-card-bottom">
           <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>

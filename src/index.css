@@ -120,3 +120,8 @@
 .case-modal .case-contribution strong,.case-modal .case-outcome strong{color:var(--acid)}
 @media(max-width:1000px){.about-layout{grid-template-columns:1fr .7fr}.about-portrait{grid-column:2;grid-row:1 / span 2;margin-top:0}.about-copy{grid-column:1}.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-reveal:nth-child(n){grid-column:auto}}
 @media(max-width:680px){.about-layout{grid-template-columns:1fr}.about-portrait{grid-column:auto;grid-row:auto;margin:0;max-width:360px}.about-copy{grid-column:auto}.projects-grid{grid-template-columns:1fr}.project-reveal:nth-child(n){grid-column:auto}}
+
+/* Project card semantics and cursor label positioning */
+.project-card-copy .project-title{display:block;font:600 clamp(2rem,4vw,3.1rem)/1.05 var(--display);letter-spacing:-.06em;margin:0 0 1rem}
+.project-card-copy .eyebrow{display:block}
+.cursor-label{top:0;left:0;will-change:transform}

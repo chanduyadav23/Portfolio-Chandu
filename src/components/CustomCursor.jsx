@@ -2,9 +2,9 @@ import { useEffect,useState } from "react";
 import gsap from "gsap";
 export default function CustomCursor(){
  const[label,setLabel]=useState("");
- useEffect(()=>{if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return undefined;const core=document.querySelector(".cursor-core"),ring=document.querySelector(".cursor-ring");if(!core||!ring)return undefined;document.body.classList.add("cursor-enhanced");
+ useEffect(()=>{if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return undefined;const core=document.querySelector(".cursor-core"),ring=document.querySelector(".cursor-ring"),labelNode=document.querySelector(".cursor-label");if(!core||!ring||!labelNode)return undefined;document.body.classList.add("cursor-enhanced");
  const cx=gsap.quickTo(core,"x",{duration:.1,ease:"power3.out"}),cy=gsap.quickTo(core,"y",{duration:.1,ease:"power3.out"}),rx=gsap.quickTo(ring,"x",{duration:.3,ease:"power3.out"}),ry=gsap.quickTo(ring,"y",{duration:.3,ease:"power3.out"});
- const move=e=>{if(e.pointerType!=="mouse")return;document.body.classList.remove("keyboard-mode");cx(e.clientX);cy(e.clientY);rx(e.clientX);ry(e.clientY);};
+ const move=e=>{if(e.pointerType!=="mouse")return;document.body.classList.remove("keyboard-mode");cx(e.clientX);cy(e.clientY);rx(e.clientX);ry(e.clientY);labelNode.style.transform=`translate3d(${e.clientX+22}px,${e.clientY+18}px,0)`;};
  const key=e=>{if(e.key==="Tab"||e.key.startsWith("Arrow"))document.body.classList.add("keyboard-mode");};
  const over=e=>{const t=e.target.closest("[data-cursor],a,button");if(!t)return;document.body.classList.add("cursor-active");setLabel(t.dataset.cursor||(t.tagName==="BUTTON"?"Select":"View"));};
  const out=e=>{const t=e.target.closest("[data-cursor],a,button");if(!t||(e.relatedTarget&&t.contains(e.relatedTarget)))return;document.body.classList.remove("cursor-active");setLabel("");};
