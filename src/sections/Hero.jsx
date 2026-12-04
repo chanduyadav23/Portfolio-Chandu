@@ -1,21 +1,28 @@
-import { useEffect, useRef } from "react";
+import { Suspense, lazy, useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
-import HeroScene from "../components/HeroScene";
 import { profile } from "../data/portfolio";
+
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 export default function Hero() {
   const content = useRef(null);
-  const canRenderScene = typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canRenderScene = typeof window !== "undefined"
+    && window.matchMedia("(pointer: fine)").matches
+    && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   useEffect(() => {
     if (!content.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const context = gsap.context(() => {
-      gsap.fromTo("[data-hero-reveal]", { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.12, ease: "power3.out", delay: 0.15 });
+      gsap.fromTo("[data-hero-reveal]", { y: 24, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.12, ease: "power3.out", delay: 0.15
+      });
     }, content);
     return () => context.revert();
   }, []);
+
   return <section className="hero section-shell" id="top">
-    {canRenderScene && <HeroScene />}
+    {canRenderScene && <Suspense fallback={null}><HeroScene /></Suspense>}
     <div className="hero-grid" aria-hidden="true" />
     <div className="hero-content" ref={content}>
       <p className="hero-kicker" data-hero-reveal><span className="status-dot" /> Based in {profile.location}</p>
