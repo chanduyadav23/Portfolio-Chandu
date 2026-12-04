@@ -33,3 +33,44 @@
 .form-feedback{min-height:1.2rem;margin:0;color:var(--muted);font-size:.78rem}
 .form-feedback.sent{color:var(--acid)}.form-feedback.error{color:#ff9b8f}
 @media(max-width:680px){.nav-resume{display:none}.contact-layout{grid-template-columns:1fr;gap:3rem}.contact-intro h2{font-size:clamp(3.5rem,15vw,5rem)}}
+
+/* Interactive portfolio upgrades */
+.cursor-label{position:absolute;top:16px;left:22px;padding:.28rem .48rem;background:var(--acid);color:var(--ink);font:500 .58rem var(--mono);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;border-radius:2px}
+.cursor-ring{mix-blend-mode:difference}
+.project-card-copy{display:block;width:100%;text-align:left;padding:2rem 0;background:transparent;border:0;color:inherit;cursor:pointer}
+.project-card-copy:focus-visible,.project-open:focus-visible{outline:2px solid var(--acid);outline-offset:5px}
+.project-open{color:inherit;background:transparent;cursor:pointer}
+.project-card-bottom .project-link-label{display:inline-flex;align-items:center;gap:.25rem}
+.project-status{display:inline-flex;align-items:center;gap:.45rem}
+.project-status .status-dot{width:6px;height:6px}
+.case-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1.25rem;background:rgba(0,0,0,.78);backdrop-filter:blur(12px)}
+.case-modal{position:relative;width:min(100%,620px);padding:clamp(2rem,5vw,3.5rem);background:#151517;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 100px rgba(0,0,0,.5)}
+.case-close{position:absolute;top:1.25rem;right:1.25rem;width:38px;height:38px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--paper);cursor:pointer}
+.case-modal h3{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.07em;line-height:.95;margin:1.2rem 0}
+.case-modal>p:not(.eyebrow){color:#aaa8a1;line-height:1.85;margin-bottom:1.6rem}
+.case-modal .tag-list{margin-bottom:2rem;max-width:100%}
+.playground-section{border-top:1px solid var(--line);background:#0b0b0d}
+.playground-head{display:flex;justify-content:space-between;align-items:end;gap:3rem;margin-bottom:3rem}
+.playground-head h2{font-size:clamp(3.5rem,7vw,7rem);letter-spacing:-.08em;line-height:.9;margin:0}
+.playground-head h2 span{color:var(--muted)}
+.playground-intro{max-width:340px}
+.playground-intro>p{color:#aaa8a1;line-height:1.8;font-size:.86rem;margin:0 0 1.3rem}
+.recruiter-toggle{display:inline-flex;align-items:center;gap:.6rem;background:transparent;color:var(--acid);border:1px solid rgba(201,255,59,.5);padding:.7rem .9rem;font: .65rem var(--mono);text-transform:uppercase;letter-spacing:.07em;cursor:pointer}
+.bug-game{border:1px solid var(--line);background:#111113}
+.bug-game-top,.bug-game-bottom{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;color:var(--muted);font:.62rem var(--mono);letter-spacing:.1em}
+.bug-game-top>div{display:flex;gap:2rem}
+.bug-game-top b{color:var(--acid);font-weight:500;margin-left:.45rem}
+.bug-game-stage{height:350px;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background-image:radial-gradient(rgba(255,255,255,.14) .7px,transparent .7px);background-size:20px 20px}
+.game-start-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
+.game-start-card h3{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.06em;margin:.2rem 0 .6rem}
+.game-start-card>p:not(.eyebrow){max-width:350px;color:var(--muted);font-size:.82rem;line-height:1.7;margin:0 0 1.5rem}
+.bug-target{position:absolute;display:grid;place-items:center;min-width:48px;height:42px;padding:0 .7rem;background:#1d2113;color:var(--acid);border:1px solid rgba(201,255,59,.55);font:.72rem var(--mono);box-shadow:0 0 25px rgba(201,255,59,.08);cursor:pointer;animation:bug-float 2.8s ease-in-out infinite alternate;transition:transform .15s,background .15s}
+.bug-target:hover{transform:scale(1.14);background:#30391b}
+@keyframes bug-float{from{translate:0 5px;rotate:-4deg}to{translate:0 -9px;rotate:5deg}}
+.bug-game-bottom button{display:inline-flex;align-items:center;gap:.5rem;color:var(--acid);background:transparent;border:0;font:inherit;cursor:pointer}
+.recruiter-panel{display:flex;align-items:center;gap:1.2rem;padding:2rem;border:1px solid var(--line);background:#121214}
+.recruiter-panel>div{flex:1}
+.recruiter-panel strong{font:500 1.2rem var(--display)}
+.recruiter-panel p{margin:.35rem 0 0;color:var(--muted);font-size:.82rem}
+@media(max-width:680px){.playground-head{display:block}.playground-intro{margin-top:1.5rem}.bug-game-stage{height:310px}.bug-game-top,.bug-game-bottom{padding:.8rem}.bug-game-top>div{gap:.8rem}.recruiter-panel{align-items:flex-start;flex-wrap:wrap}.recruiter-panel .button-primary{margin-left:1.5rem}.cursor-label{display:none}}
+@media(prefers-reduced-motion:reduce){.bug-target{animation:none}}
