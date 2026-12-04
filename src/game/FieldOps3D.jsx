@@ -110,6 +110,16 @@ export default function FieldOps3D({ onExit }) {
   }, [phase]);
   useEffect(() => {
     if (phase !== "playing") return undefined;
+    const target = document.querySelector(".fo-world");
+    if (!target || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.12) setPhase("paused");
+    }, { threshold: [0, 0.12] });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [phase]);
+  useEffect(() => {
+    if (phase !== "playing") return undefined;
     const move = (event) => {
       const key = event.key.toLowerCase();
       if (["arrowleft", "arrowright", "arrowup", "arrowdown", " "].includes(key)) event.preventDefault();
