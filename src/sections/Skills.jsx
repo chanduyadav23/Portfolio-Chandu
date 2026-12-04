@@ -6,7 +6,7 @@ const icons = [Code2, Layers3, Database, Wrench];
 
 export default function Skills() {
   return <section className="section-shell skills-section" id="skills">
-    <div className="section-label"><span>03</span><span>TOOLKIT</span></div>
+    <div className="section-label"><span>04</span><span>TOOLKIT</span></div>
     <div className="section-heading-row">
       <Reveal><h2>Tools I use<br /><span>to get it done.</span></h2></Reveal>
       <p className="section-intro">A practical mix of frontend, backend, CMS and development tools.</p>
