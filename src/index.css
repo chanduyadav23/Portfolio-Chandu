@@ -74,3 +74,18 @@
 .recruiter-panel p{margin:.35rem 0 0;color:var(--muted);font-size:.82rem}
 @media(max-width:680px){.playground-head{display:block}.playground-intro{margin-top:1.5rem}.bug-game-stage{height:310px}.bug-game-top,.bug-game-bottom{padding:.8rem}.bug-game-top>div{gap:.8rem}.recruiter-panel{align-items:flex-start;flex-wrap:wrap}.recruiter-panel .button-primary{margin-left:1.5rem}.cursor-label{display:none}}
 @media(prefers-reduced-motion:reduce){.bug-target{animation:none}}
+
+/* Preloader, optional sound control and pointer spotlight */
+.site-preloader{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;background:#09090b;animation:preloader-exit .55s ease .2s both}
+.preloader-mark{font:700 3rem var(--display);letter-spacing:-.09em}.preloader-mark span{color:var(--acid)}
+.preloader-track{width:150px;height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.preloader-track i{display:block;width:100%;height:100%;background:var(--acid);transform-origin:left;animation:preloader-progress .65s cubic-bezier(.7,0,.2,1) both}
+.preloader-caption{color:var(--muted);font: .58rem var(--mono);letter-spacing:.16em}
+@keyframes preloader-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes preloader-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+.sound-toggle{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .55rem;margin-right:1rem;border:1px solid var(--line);background:transparent;color:var(--muted);font:.58rem var(--mono);letter-spacing:.08em;cursor:pointer}
+.sound-toggle[aria-pressed="true"]{color:var(--acid);border-color:rgba(201,255,59,.5)}
+.project-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,255,255,.09),transparent 65%);transition:opacity .25s ease}
+.project-card:hover::after{opacity:1}
+@media(max-width:680px){.sound-toggle{margin-right:.5rem;padding:.45rem}.sound-toggle span{display:none}}
+@media(prefers-reduced-motion:reduce){.site-preloader{animation:none}.preloader-track i{animation:none;transform:scaleX(1)}}
