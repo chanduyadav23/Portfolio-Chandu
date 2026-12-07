@@ -271,3 +271,6 @@
 @media(max-width:1000px){.about-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem)}}
 @media(max-width:680px){.about-section{padding-bottom:5.5rem}.about-ambient{display:none}.about-layout{grid-template-columns:minmax(0,1fr);gap:2.25rem}.about-details{grid-template-columns:minmax(0,1fr);gap:.7rem}.about-details>div{min-height:0;padding:.8rem .7rem}}
 @media(prefers-reduced-motion:reduce){.about-ambient{display:none}.about-details>div{transition:none}}
+
+/* Keep the custom cursor clean at viewport edges */
+.cursor-label:empty{display:none}
